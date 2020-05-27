@@ -17,7 +17,8 @@ The functions project consists of a Web API for submitting temporary exposure ke
 There are several settings to configure in the function.  These can be setup as either App Configuration settings for the function itself, or as Azure Key Vault secrets, or a mix of both.
 
  - `EN-SkipKeyVault` - Uses only local config files/env vars - set to `true` for debug only!  Default is `false`.
- - `EN-KeyVaultName` - the name of your Azure Key Vault (eg: the subdomain of the KeyVault url)
+ - `EN-KeyVaultName` - the name of your Azure Key Vault (eg: the `subdomain` from the `https://subdomain.vault.azure.net/` 
+ KeyVault url)
  - `EN-BlobStorageConnectionString` - Connection String to your blob storage (NOTE: See the notes in the Blob storage section to ensure you have the appropriate containers configured).  This should be stored as an Azure KeyVault secret.
  - `EN-BlobStorageContainerNamePrefix` - this is the prefix that will be used in the naming of containers in Blob storage for each region your app/server supports.  The default is `region-` which when combined with Canada (`ca`) would result in the container name `region-ca`.
  - `EN-DbConnectionString` - Database connection string.  By default the function is configured to connect to SQL Server.  This can be changed by changing the code in the function.  This should be stored as an Azure KeyVault secret.
