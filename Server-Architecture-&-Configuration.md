@@ -6,7 +6,7 @@ The sample server is written to leverage several Azure services:
 The functions project consists of a Web API for submitting temporary exposure keys for new positive diagnoses as well as a time trigger function for creating batch files in blob storage for all users of the client app to download.
 
 ### Function Endpoints
- - `PUT /api/manage/diagnosis-uids` -  - Management API to add 'valid' diagnosis unique identifiers (aka `verificationPayload`'s) from the database.  This could be used to integrate other back end systems when new diagnosis results are created an a random identifier is assigned to them.  This function requies an access key.
+ - `PUT /api/manage/diagnosis-uids` - Management API to add 'valid' diagnosis unique identifiers (aka `verificationPayload`'s) from the database.  This could be used to integrate other back end systems when new diagnosis results are created an a random identifier is assigned to them.  This function requies an access key.
  - `DELETE /api/manage/diagnosis-uids` - Management API to remove 'valid' diagnosis unique identifiers (aka `verificationPayload`'s) from the database.  Requires a function key to access.
  - `PUT /api/selfdiagnosis` - Invoked by the client when a user submits their temporary exposure keys after confirming a positive diagnosis.
  - `TIMED CreateBatchesTimed` - Timer triggered function which will inspect the database for any unprocessed temporary exposure keys and create a new batch file set with them.
