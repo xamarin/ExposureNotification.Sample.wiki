@@ -64,3 +64,10 @@ Using static batch files stored in Azure Blob storage makes it easy and economic
 
 > NOTE: You must create containers for each region you have configured in your app (via the `EN-SupportedRegions` app setting) with the container name prefix (`EN-BlobStorageContainerNamePrefix` in app settings).  For example, if the supported regions are `za;ca`, and the prefix is `region-` you will need to create the containers: `region-za` and `region-ca`.
 
+## Azure Key Vault
+
+It is highly recommended that you store sensitive data such as Database / Blob storage connection strings and your private signing keys in Azure Key Vault.  The functions are already configured to use Key Vault as a configuration provider, but there is a simple setup required to allow your function app access to the key vault.
+
+In the Azure Portal, navigate to your Function App Service resource.  In the _Settings_ section, navigate to the **Identity** pane.  From here, ensure the status is marked as `On`.  Copy the `Object ID` to your clipboard for the next step.
+
+Next, navigate to your Azure Key Vault resource in the Portal.  In the _Settings_ section, navigate to the **Access policies** pane.  In this section choose `+ Add Access Policy`.  In the `Secret permissions` list, select `Get` and `List`.  Next, _Select principal_ and in the search box, paste the `Object ID` you copied from the previous step.  This should cause your function app identity to show up in the list.  Select it.  Finally, click `Add` to setup the access policy.  Your function should now have access to read KeyVault secrets as application configuration settings.
