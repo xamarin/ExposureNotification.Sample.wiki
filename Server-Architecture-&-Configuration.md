@@ -1,6 +1,6 @@
 # Exposure Notification Sample Server
 
-The sample server is written to leverage some several Azure services:
+The sample server is written to leverage several Azure services:
 
 ## Azure Functions (C#)
 The functions project consists of a Web API for submitting temporary exposure keys for new positive diagnoses as well as a time trigger function for creating batch files in blob storage for all users of the client app to download.
